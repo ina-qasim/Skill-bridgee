@@ -1,13 +1,11 @@
-function Statuscard({ icon, name, numb }) {
+function Statuscard({ icon, name, numb, variant }) {
   return (
     <div className="stat-card">
       <div className="stat-left">
-        <div className="stat-icon">{icon}</div>
+        <div className={`stat-icon icon-${variant}`}>{icon}</div>
         <span className="stat-label">{name}</span>
-         <div className="stat-value">{numb}</div>
       </div>
-
-     
+      <div className="stat-value">{numb}</div>
     </div>
   );
 }

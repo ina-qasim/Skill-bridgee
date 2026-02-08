@@ -1,21 +1,48 @@
-
 import { useState } from "react";
-import Courses from "./Pages/Courses";
-import Dashboard from "./Pages/Dashboard";
-import Navbar from "./Combonents/Navbar";
-import Tasks from "./Pages/Task";
-
+import Navbar from "./components/Navbar";
+import Courses from "./pages/Courses";
+import Dashboard from "./pages/Dashboard";
+import Task from "./pages/Task";
+import Login from "./pages/Login";
 
 function App() {
-   const [username , setusername] = useState({user:"Najma"});
-  
+  const [user, setUser] = useState(null);
+  const [page, setPage] = useState("login");
+
+  // console current page to help with debugging
+  console.log("Current Page:", page);
+
   return (
-    <div className="container">
-      {/* <Dashboard/> */}
-    <Navbar username={username.user}/>
-      {/* <Courses /> */}
-      <Tasks />
-    </div>
+    <main className="container">
+      {/* 1. Login Page */}
+      {page === "login" && (
+        <Login setUser={setUser} setPage={setPage} />
+      )}
+
+      {/* 2. Dashboard Page */}
+      {page === "dashboard" && (
+        <>
+          <Navbar username={user ? user.name : "Demo User"} onNavigate={setPage} activePage={page} />
+          <Dashboard setPage={setPage} />
+        </>
+      )}
+
+      {/* 3. Courses Page */}
+      {page === "courses" && (
+        <>
+          <Navbar username={user ? user.name : "Demo User"} onNavigate={setPage} activePage={page} />
+          <Courses setPage={setPage} />
+        </>
+      )}
+
+      {/* 5. Tasks Page */}
+      {page === "tasks" && (
+        <>
+          <Navbar username={user ? user.name : "Demo User"} onNavigate={setPage} activePage={page} />
+          <Task />
+        </>
+      )}
+    </main>
   );
 }
 

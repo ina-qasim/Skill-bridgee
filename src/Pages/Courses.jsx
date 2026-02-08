@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Courses({ setPage }) {
+function Courses({ setPage, onCourseClick }) {
 
   const courses = [
     {
@@ -133,7 +133,8 @@ function Courses({ setPage }) {
           <div
             className="task-card"
             key={course.id}
-            style={{ padding: '0', overflow: 'hidden' }}
+            onClick={() => onCourseClick(course)}
+            style={{ padding: '0', overflow: 'hidden', cursor: 'pointer' }}
           >
             {/* CARD IMAGE */}
             <div style={{ position: 'relative', height: '220px' }}>
@@ -172,7 +173,16 @@ function Courses({ setPage }) {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '20px', borderTop: '1px solid #f1f5f9' }}>
                 <span style={{ color: '#ff7e1d', fontWeight: '800', fontSize: '18px' }}>{course.rating} ★</span>
-                <button className="task-btn" style={{ padding: '10px 24px' }}>Enroll</button>
+                <button
+                  className="task-btn"
+                  style={{ padding: '10px 24px' }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCourseClick(course);
+                  }}
+                >
+                  Enroll
+                </button>
               </div>
             </div>
           </div>
@@ -181,5 +191,6 @@ function Courses({ setPage }) {
     </div>
   );
 }
+
 
 export default Courses;

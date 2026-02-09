@@ -8,8 +8,8 @@ function Navbar({ username, onNavigate, activePage }) {
     <div className='main'>
       <div className='navcontent'>
         <div className="nav-cont">
-          <div className="logo-section" onClick={() => onNavigate('dashboard')} style={{ cursor: 'pointer' }}>
-            <img src="/logo.png" alt="SkillBridge Logo" style={{ width: '80px', height: 'auto' }} />
+          <div className="nav-logo-section" onClick={() => onNavigate('dashboard')}>
+            <img src="/logo.png" alt="SkillBridge Logo" className="nav-logo-img" />
           </div>
 
           <div className='nav-items'>

@@ -6,7 +6,7 @@ function Enrolled({ course, setPage }) {
 
     if (!course) {
         return (
-            <div className="task-page" style={{ textAlign: 'center', padding: '100px' }}>
+            <div className="task-page no-course-selection">
                 <h2>No course selected</h2>
                 <button className="task-btn" onClick={() => setPage('courses')}>Back to Courses</button>
             </div>
@@ -23,141 +23,91 @@ function Enrolled({ course, setPage }) {
     ];
 
     return (
-        <div className="task-page" style={{ maxWidth: '900px', margin: '0 auto', padding: '24px 20px' }}>
+        <div className="task-page enrolled-page">
             {/* BACK BUTTON */}
             <button
                 onClick={() => setPage('courses')}
-                style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#ff7e1d',
-                    fontWeight: '700',
-                    fontSize: '14px',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    marginBottom: '20px',
-                    padding: '0'
-                }}
+                className="back-btn"
             >
                 ← Back to Courses
             </button>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '24px', alignItems: 'start' }}>
+            <div className="enrolled-grid">
 
                 {/* MAIN CONTENT */}
                 <div>
                     {/* HERO IMAGE */}
-                    <div style={{
-                        width: '100%',
-                        height: '240px',
-                        borderRadius: '16px',
-                        overflow: 'hidden',
-                        marginBottom: '24px',
-                        boxShadow: '0 10px 20px rgba(0,0,0,0.1)'
-                    }}>
+                    <div className="hero-image-container">
                         <img
                             src={course.image}
                             alt={course.title}
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            className="hero-image"
                         />
                     </div>
 
                     {/* COURSE INFO */}
-                    <div className="task-card" style={{ padding: '24px', marginBottom: '24px' }}>
-                        <h1 style={{ fontSize: '24px', fontWeight: '800', marginBottom: '16px', color: '#0f172a' }}>{course.title}</h1>
+                    <div className="task-card course-info-card">
+                        <h1 className="course-title-large">{course.title}</h1>
 
-                        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '20px', color: '#64748b', fontWeight: '600', fontSize: '13px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <div className="course-meta-list">
+                            <div className="course-meta-item">
                                 <span>👨‍🏫</span> {course.instructor}
                             </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <div className="course-meta-item">
                                 ⭐ {course.rating}
                             </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <div className="course-meta-item">
                                 👥 {course.students.split(' ')[0]}
                             </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <div className="course-meta-item">
                                 ⏱️ {course.duration}
                             </div>
                         </div>
 
-                        <p style={{ fontSize: '15px', lineHeight: '1.6', color: '#475569', marginBottom: '16px' }}>
+                        <p className="course-description-text">
                             {course.description}
                         </p>
 
-                        <h3 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '12px' }}>What you'll learn:</h3>
-                        <ul style={{
-                            display: 'grid',
-                            gridTemplateColumns: '1fr',
-                            gap: '8px',
-                            listStyle: 'none',
-                            padding: '0',
-                            color: '#475569',
-                            fontSize: '14px'
-                        }}>
+                        <h3 className="sub-section-title">What you'll learn:</h3>
+                        <ul className="learning-list">
                             {["JSX and component fundamentals", "Hooks (useState, useEffect, useContext)", "Props and state management"].map((item, i) => (
-                                <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span style={{ color: '#4caf50' }}>✓</span> {item}
+                                <li key={i} className="learning-item">
+                                    <span className="learning-check">✓</span> {item}
                                 </li>
                             ))}
                         </ul>
                     </div>
 
                     {/* MODULES SECTION */}
-                    <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '16px', color: '#0f172a' }}>Modules</h2>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <h2 className="section-title-medium">Modules</h2>
+                    <div className="modules-list">
                         {modules.slice(0, 4).map((module, index) => (
                             <div
                                 key={index}
-                                className="task-card"
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '16px',
-                                    padding: '14px 18px',
-                                    cursor: 'pointer'
-                                }}
+                                className="task-card module-card"
                             >
-                                <div style={{
-                                    width: '32px',
-                                    height: '32px',
-                                    borderRadius: '50%',
-                                    background: '#ff7e1d',
-                                    color: 'white',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontWeight: '800',
-                                    fontSize: '14px'
-                                }}>
+                                <div className="module-number">
                                     {index + 1}
                                 </div>
-                                <div style={{ flex: 1 }}>
-                                    <h4 style={{ fontSize: '15px', fontWeight: '700' }}>{module.title}</h4>
-                                    <span style={{ fontSize: '12px', color: '#64748b' }}>{module.lessons}</span>
+                                <div className="module-info">
+                                    <h4 className="module-title">{module.title}</h4>
+                                    <span className="module-lessons">{module.lessons}</span>
                                 </div>
-                                <span style={{ fontSize: '16px', color: '#cbd5e1' }}>▶</span>
+                                <span className="module-play-icon">▶</span>
                             </div>
                         ))}
                     </div>
                 </div>
 
                 {/* SIDEBAR */}
-                <div style={{ position: 'sticky', top: '24px' }}>
+                <div className="sidebar-sticky">
                     <div className="task-card" style={{ padding: '20px' }}>
-                        <div style={{ fontSize: '24px', fontWeight: '800', marginBottom: '16px', color: '#0f172a' }}>$49.99</div>
+                        <div className="price-tag">$49.99</div>
 
                         <button
-                            className="task-btn"
+                            className="task-btn enroll-btn"
                             onClick={() => setIsEnrolled(!isEnrolled)}
                             style={{
-                                width: '100%',
-                                height: '48px',
-                                padding: '12px',
-                                fontSize: '16px',
-                                marginBottom: '12px',
                                 background: isEnrolled ? '#00a651' : '#ff7e1d'
                             }}
                         >
@@ -165,33 +115,26 @@ function Enrolled({ course, setPage }) {
                         </button>
                         <button
                             onClick={() => setIsWishlisted(!isWishlisted)}
+                            className="wishlist-btn"
                             style={{
-                                width: '100%',
-                                height: '48px',
-                                padding: '12px',
-                                fontSize: '16px',
                                 background: isWishlisted ? '#e30613' : '#e2e8f0',
-                                border: 'none',
-                                borderRadius: '12px',
-                                color: isWishlisted ? 'white' : '#0f172a',
-                                fontWeight: '700',
-                                cursor: 'pointer'
+                                color: isWishlisted ? 'white' : '#0f172a'
                             }}
                         >
                             {isWishlisted ? 'Remove' : 'Wishlist'}
                         </button>
 
-                        <div style={{ marginTop: '20px' }}>
-                            <p style={{ fontWeight: '700', marginBottom: '12px', color: '#475569', fontSize: '14px' }}>Includes:</p>
-                            <ul style={{ listStyle: 'none', padding: '0', display: 'flex', flexDirection: 'column', gap: '8px', color: '#64748b', fontSize: '13px' }}>
-                                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span style={{ color: '#4caf50' }}>✓</span> Video lessons
+                        <div className="includes-section">
+                            <p className="includes-title">Includes:</p>
+                            <ul className="includes-list">
+                                <li className="includes-item">
+                                    <span className="learning-check">✓</span> Video lessons
                                 </li>
-                                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span style={{ color: '#4caf50' }}>✓</span> Coding exercises
+                                <li className="includes-item">
+                                    <span className="learning-check">✓</span> Coding exercises
                                 </li>
-                                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span style={{ color: '#4caf50' }}>✓</span> Certificate
+                                <li className="includes-item">
+                                    <span className="learning-check">✓</span> Certificate
                                 </li>
                             </ul>
                         </div>

@@ -96,26 +96,21 @@ function Courses({ setPage, onCourseClick }) {
 
   return (
     <div className="task-page">
-      <div style={{ marginBottom: '40px' }}>
-        <h1 style={{ fontSize: '36px', marginBottom: '8px' }}>Explore Courses</h1>
-        <p style={{ color: '#64748b', fontSize: '18px' }}>Learn new skills from industry experts</p>
+      <div className="courses-header">
+        <h1 className="courses-title">Explore Courses</h1>
+        <p className="courses-subtitle">Learn new skills from industry experts</p>
       </div>
 
       {/* CATEGORIES */}
-      <div style={{ display: 'flex', gap: '12px', marginBottom: '40px', flexWrap: 'wrap' }}>
+      <div className="categories-container">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
+            className="category-btn"
             style={{
-              padding: '10px 24px',
-              borderRadius: '100px',
-              border: 'none',
               background: selectedCategory === cat ? '#ff7e1d' : '#e2e8f0',
               color: selectedCategory === cat ? 'white' : '#475569',
-              fontWeight: '700',
-              cursor: 'pointer',
-              transition: 'all 0.2s'
             }}
           >
             {cat}
@@ -124,58 +119,45 @@ function Courses({ setPage, onCourseClick }) {
       </div>
 
       {/* GRID */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-        gap: '32px'
-      }}>
+      <div className="courses-grid">
         {filteredCourses.map((course) => (
           <div
-            className="task-card"
+            className="task-card course-card-wrapped"
             key={course.id}
             onClick={() => onCourseClick(course)}
-            style={{ padding: '0', overflow: 'hidden', cursor: 'pointer' }}
           >
             {/* CARD IMAGE */}
-            <div style={{ position: 'relative', height: '220px' }}>
-              <img src={course.image} alt={course.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              <div style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                background: getBadgeColor(course.level),
-                color: 'white',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                fontSize: '12px',
-                fontWeight: '800'
-              }}>
+            <div className="course-image-container">
+              <img src={course.image} alt={course.title} className="course-image-full" />
+              <div
+                className="course-level-badge"
+                style={{ background: getBadgeColor(course.level) }}
+              >
                 {course.level}
               </div>
             </div>
 
             {/* CARD BODY */}
-            <div style={{ padding: '24px' }}>
-              <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>{course.title}</h3>
-              <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '20px', lineHeight: '1.6' }}>{course.description}</p>
+            <div className="course-card-content">
+              <h3 className="course-card-title">{course.title}</h3>
+              <p className="course-card-description">{course.description}</p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px', color: '#475569', fontSize: '14px', fontWeight: '500' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div className="course-details-list">
+                <div className="course-detail-item">
                   <span>👨‍🏫</span> {course.instructor}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div className="course-detail-item">
                   <span>⏱️</span> {course.duration}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div className="course-detail-item">
                   <span>👥</span> {course.students}
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '20px', borderTop: '1px solid #f1f5f9' }}>
-                <span style={{ color: '#ff7e1d', fontWeight: '800', fontSize: '18px' }}>{course.rating} ★</span>
+              <div className="course-card-footer">
+                <span className="course-rating-text">{course.rating} ★</span>
                 <button
-                  className="task-btn"
-                  style={{ padding: '10px 24px' }}
+                  className="task-btn enroll-now-btn"
                   onClick={(e) => {
                     e.stopPropagation();
                     onCourseClick(course);
@@ -191,6 +173,5 @@ function Courses({ setPage, onCourseClick }) {
     </div>
   );
 }
-
 
 export default Courses;

@@ -1,10 +1,10 @@
 function DashboardInfo({ username }) {
   return (
-    <div className="DashboardInfo" style={{ padding: '0', marginBottom: '32px' }}>
-      <h2 style={{ fontSize: '36px', fontWeight: '800', marginBottom: '8px' }}>
-        Welcome back, <span style={{ color: '#ff7e1d' }}>{username}</span>
+    <div className="dashboard-info-container">
+      <h2 className="dashboard-info-title">
+        Welcome back, <span className="dashboard-info-username">{username}</span>
       </h2>
-      <p style={{ color: '#666', fontSize: '18px' }}>
+      <p className="dashboard-info-subtitle">
         Continue your learning journey and manage your tasks
       </p>
     </div>

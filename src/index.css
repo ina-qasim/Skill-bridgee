@@ -35,7 +35,7 @@ h3 {
 }
 
 /* Buttons & Inputs */
-.task-btn {
+.primary-btn {
   background: var(--primary);
   color: white;
   border: none;
@@ -50,12 +50,12 @@ h3 {
   justify-content: center;
 }
 
-.task-btn:hover {
+.primary-btn:hover {
   background: var(--primary-dark);
   transform: translateY(-1px);
 }
 
-.task-input {
+.input-field {
   width: 100%;
   padding: 14px 16px;
   border-radius: 12px;
@@ -65,12 +65,12 @@ h3 {
   transition: border-color 0.2s;
 }
 
-.task-input:focus {
+.input-field:focus {
   border-color: var(--primary);
 }
 
 /* Card Style */
-.task-card {
+.card {
   background: var(--card-bg);
   padding: 32px;
   border-radius: 24px;
@@ -79,14 +79,14 @@ h3 {
 }
 
 /* Page Layout */
-.task-page {
+.page-container {
   max-width: 1100px;
   margin: auto;
   padding: 48px 24px;
 }
 
 /* Navbar */
-.navcontent {
+.nav-content {
   background: white;
   border-bottom: 1px solid var(--border-color);
   position: sticky;
@@ -94,7 +94,7 @@ h3 {
   z-index: 1000;
 }
 
-.nav-cont {
+.nav-container {
   max-width: 85%;
   margin: auto;
   display: flex;
@@ -140,7 +140,7 @@ h3 {
 }
 
 /* Logout Section */
-.button {
+.nav-user-profile {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -148,20 +148,20 @@ h3 {
   padding-left: 24px;
 }
 
-.button h3 {
+.nav-user-profile h3 {
   font-size: 14px;
   color: var(--text-main);
   text-align: right;
   line-height: 1.2;
 }
 
-.button h3 p {
+.nav-user-profile h3 p {
   font-size: 12px;
   color: var(--text-muted);
   font-weight: 500;
 }
 
-.button button {
+.nav-user-profile button {
   background: #ef4444;
   color: white;
   border: none;
@@ -172,7 +172,7 @@ h3 {
   transition: background 0.2s;
 }
 
-.button button:hover {
+.nav-user-profile button:hover {
   background: #dc2626;
 }
 
@@ -198,7 +198,7 @@ h3 {
 }
 
 /* Stat Card */
-.stat-card {
+.status-card {
   background: white;
   padding: 24px 32px;
   display: flex;
@@ -209,13 +209,13 @@ h3 {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.stat-left {
+.status-left {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-.stat-icon {
+.status-icon {
   width: 54px;
   height: 54px;
   display: flex;
@@ -246,13 +246,13 @@ h3 {
   color: #0284c7;
 }
 
-.stat-label {
+.status-label {
   font-size: 16px;
   color: var(--text-muted);
   font-weight: 600;
 }
 
-.stat-value {
+.status-value {
   font-size: 32px;
   font-weight: 800;
   color: #0f172a;
@@ -492,12 +492,12 @@ h3 {
   margin-bottom: 48px;
 }
 
-.dashboard-title-h2 {
+.dashboard-title {
   font-size: 24px;
   margin-bottom: 24px;
 }
 
-.empty-state-card {
+.empty-card {
   padding: 60px;
   display: flex;
   flex-direction: column;
@@ -508,17 +508,17 @@ h3 {
   background: white;
 }
 
-.empty-state-text {
+.empty-text {
   font-size: 18px;
   color: #64748b;
   font-weight: 600;
 }
 
-.browse-courses-btn-large {
+.browse-btn-large {
   padding: 14px 40px;
 }
 
-.dashboard-bottom-grid {
+.dashboard-bottom {
   display: grid;
   grid-template-columns: 1.8fr 1fr;
   gap: 32px;
@@ -561,10 +561,6 @@ h3 {
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s;
-}
-
-.secondary-btn:hover {
-  background: #cbd5e1;
 }
 
 .progress-card {

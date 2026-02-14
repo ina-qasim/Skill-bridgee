@@ -95,13 +95,12 @@ function Courses({ setPage, onCourseClick }) {
   };
 
   return (
-    <div className="task-page">
+    <div className="page-container">
       <div className="courses-header">
         <h1 className="courses-title">Explore Courses</h1>
         <p className="courses-subtitle">Learn new skills from industry experts</p>
       </div>
 
-      {/* CATEGORIES */}
       <div className="categories-container">
         {categories.map((cat) => (
           <button
@@ -118,15 +117,13 @@ function Courses({ setPage, onCourseClick }) {
         ))}
       </div>
 
-      {/* GRID */}
       <div className="courses-grid">
         {filteredCourses.map((course) => (
           <div
-            className="task-card course-card-wrapped"
+            className="card course-card-wrapped"
             key={course.id}
             onClick={() => onCourseClick(course)}
           >
-            {/* CARD IMAGE */}
             <div className="course-image-container">
               <img src={course.image} alt={course.title} className="course-image-full" />
               <div
@@ -137,7 +134,6 @@ function Courses({ setPage, onCourseClick }) {
               </div>
             </div>
 
-            {/* CARD BODY */}
             <div className="course-card-content">
               <h3 className="course-card-title">{course.title}</h3>
               <p className="course-card-description">{course.description}</p>
@@ -157,7 +153,7 @@ function Courses({ setPage, onCourseClick }) {
               <div className="course-card-footer">
                 <span className="course-rating-text">{course.rating} ★</span>
                 <button
-                  className="task-btn enroll-now-btn"
+                  className="primary-btn enroll-now-btn"
                   onClick={(e) => {
                     e.stopPropagation();
                     onCourseClick(course);
@@ -175,3 +171,5 @@ function Courses({ setPage, onCourseClick }) {
 }
 
 export default Courses;
+
+

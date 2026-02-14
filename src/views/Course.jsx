@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 
-function Enrolled({ course, setPage }) {
+function Course({ course, setPage }) {
     const [isEnrolled, setIsEnrolled] = useState(false);
     const [isWishlisted, setIsWishlisted] = useState(false);
 
     if (!course) {
         return (
-            <div className="task-page no-course-selection">
+            <div className="page-container no-course-selection">
                 <h2>No course selected</h2>
-                <button className="task-btn" onClick={() => setPage('courses')}>Back to Courses</button>
+                <button className="primary-btn" onClick={() => setPage('courses')}>Back to Courses</button>
             </div>
         );
     }
@@ -23,8 +23,7 @@ function Enrolled({ course, setPage }) {
     ];
 
     return (
-        <div className="task-page enrolled-page">
-            {/* BACK BUTTON */}
+        <div className="page-container enrolled-page">
             <button
                 onClick={() => setPage('courses')}
                 className="back-btn"
@@ -34,9 +33,7 @@ function Enrolled({ course, setPage }) {
 
             <div className="enrolled-grid">
 
-                {/* MAIN CONTENT */}
                 <div>
-                    {/* HERO IMAGE */}
                     <div className="hero-image-container">
                         <img
                             src={course.image}
@@ -45,8 +42,7 @@ function Enrolled({ course, setPage }) {
                         />
                     </div>
 
-                    {/* COURSE INFO */}
-                    <div className="task-card course-info-card">
+                    <div className="card course-info-card">
                         <h1 className="course-title-large">{course.title}</h1>
 
                         <div className="course-meta-list">
@@ -78,13 +74,12 @@ function Enrolled({ course, setPage }) {
                         </ul>
                     </div>
 
-                    {/* MODULES SECTION */}
                     <h2 className="section-title-medium">Modules</h2>
                     <div className="modules-list">
                         {modules.slice(0, 4).map((module, index) => (
                             <div
                                 key={index}
-                                className="task-card module-card"
+                                className="card module-card"
                             >
                                 <div className="module-number">
                                     {index + 1}
@@ -101,11 +96,11 @@ function Enrolled({ course, setPage }) {
 
                 {/* SIDEBAR */}
                 <div className="sidebar-sticky">
-                    <div className="task-card" style={{ padding: '20px' }}>
+                    <div className="card" style={{ padding: '20px' }}>
                         <div className="price-tag">$49.99</div>
 
                         <button
-                            className="task-btn enroll-btn"
+                            className="primary-btn enroll-btn"
                             onClick={() => setIsEnrolled(!isEnrolled)}
                             style={{
                                 background: isEnrolled ? '#00a651' : '#ff7e1d'
@@ -146,5 +141,5 @@ function Enrolled({ course, setPage }) {
     );
 }
 
-export default Enrolled;
+export default Course;
 

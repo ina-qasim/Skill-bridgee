@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Statuscard from "../components/Statuscard";
+import Stats from "../components/Stats";
 
-export default function TaskManagerPage() {
+export default function Tasks() {
   const [newTask, setNewTask] = useState("");
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState("all");
@@ -49,7 +49,7 @@ export default function TaskManagerPage() {
   };
 
   return (
-    <div className="task-page">
+    <div className="page-container">
       <div className="task-header">
         <h1 className="task-title-h1">Task Manager</h1>
         <p className="task-subtitle-p">Organize and track your learning goals</p>
@@ -57,26 +57,24 @@ export default function TaskManagerPage() {
 
       {/* STATS */}
       <div className="task-stats-grid">
-        <Statuscard icon="📋" name="Total Tasks" numb={stats.total} variant="purple" />
-        <Statuscard icon="✓" name="Completed" numb={stats.completed} variant="green" />
-        <Statuscard icon="⌛" name="Pending" numb={stats.pending} variant="blue" />
+        <Stats icon="📋" name="Total Tasks" numb={stats.total} variant="purple" />
+        <Stats icon="✓" name="Completed" numb={stats.completed} variant="green" />
+        <Stats icon="⌛" name="Pending" numb={stats.pending} variant="blue" />
       </div>
 
-      {/* INPUT SECTION */}
       <div className="task-input-section">
         <input
           type="text"
           placeholder="Add a new task..."
           value={newTask}
           onChange={(e) => setNewTask(e.target.value)}
-          className="task-input task-add-input"
+          className="input-field task-add-input"
         />
-        <button onClick={handleAddTask} className="task-btn add-task-btn">
+        <button onClick={handleAddTask} className="primary-btn add-task-btn">
           Add Task
         </button>
       </div>
 
-      {/* FILTERS */}
       <div className="task-filters-container">
         <button
           onClick={() => setFilter("all")}
@@ -103,7 +101,7 @@ export default function TaskManagerPage() {
       {/* TASK LIST */}
       <div className="task-list-container">
         {filteredTasks.map(task => (
-          <div key={task.id} className="task-card task-item-card">
+          <div key={task.id} className="card task-item-card">
             <div className="task-item-left">
               <input
                 type="checkbox"

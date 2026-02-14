@@ -1,4 +1,4 @@
-function DashboardInfo({ username }) {
+function Header({ username }) {
   return (
     <div className="dashboard-info-container">
       <h2 className="dashboard-info-title">
@@ -11,4 +11,4 @@ function DashboardInfo({ username }) {
   )
 }
 
-export default DashboardInfo
+export default Header
